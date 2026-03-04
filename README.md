@@ -1,16 +1,93 @@
 # 🎬 CineInsight — AI Movie Insight Builder
 
-An AI-powered movie analysis tool. Enter any IMDb movie ID and get poster, cast, ratings, plot, scraped audience reviews, and Gemini-powered sentiment analysis — all in a cinematic dark UI.
+An AI-powered movie analysis tool. Enter any IMDb movie ID and get a cinematic display of poster, cast, ratings, plot, scraped audience reviews, and Gemini-powered sentiment analysis — all in a premium dark UI with Three.js particle effects.
 
 ---
 
-## Live Demo
+## 🌐 Live Demo
 
-> Deploy to Vercel + set env vars (see below) → your live URL here
+👉 **[https://ai-movie-insight-nu.vercel.app/](https://ai-movie-insight-nu.vercel.app/)**
 
 ---
 
-## Setup
+## ✨ Features
+
+- 🎭 **Movie metadata** — poster, cast, ratings, plot, awards via OMDB API
+- 💬 **Audience reviews** — scraped directly from IMDB
+- 🤖 **AI sentiment analysis** — powered by Google Gemini 1.5 Flash
+- 🌌 **Three.js background** — interactive star field with constellation lines
+- 🎴 **3D poster tilt** — CSS perspective effect that follows your mouse
+- 📊 **Animated sentiment gauge** — smooth score bar with color coding
+- 🔄 **Graceful fallbacks** — quota errors never crash the app
+- 📱 **Fully responsive** — works on mobile and desktop
+
+---
+
+## 🚀 Deploy to Vercel (Step-by-Step)
+
+### Step 1 — Push your code to GitHub
+
+```bash
+# Inside your project folder
+git init
+git add .
+git commit -m "initial commit"
+```
+
+Then go to [github.com/new](https://github.com/new), create a new **private** repository, and push:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/ai-movie-insight-builder.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+### Step 2 — Connect to Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign up / log in with your GitHub account
+2. Click **"Add New Project"**
+3. Find your `ai-movie-insight-builder` repo and click **"Import"**
+4. Vercel will auto-detect it as a Next.js project — no config needed
+5. **Do NOT click Deploy yet** — set environment variables first (Step 3)
+
+---
+
+### Step 3 — Add Environment Variables
+
+In the Vercel project setup screen, scroll to **"Environment Variables"** and add these two:
+
+| Name | Value |
+|---|---|
+| `OMDB_API_KEY` | your OMDB key from [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx) |
+| `GEMINI_API_KEY` | your Gemini key from [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) |
+
+> ⚠️ Never commit your `.env.local` file. It is already in `.gitignore`.
+
+---
+
+### Step 4 — Deploy
+
+Click **"Deploy"**. Vercel will build and deploy your app in ~2 minutes.
+
+Your live URL will be: `https://ai-movie-insight-builder.vercel.app` (or similar)
+
+---
+
+### Step 5 — Future Updates
+
+Every time you push to `main`, Vercel auto-deploys:
+
+```bash
+git add .
+git commit -m "your update message"
+git push
+```
+
+---
+
+## 💻 Local Development
 
 ### Prerequisites
 - Node.js 18+
@@ -18,129 +95,121 @@ An AI-powered movie analysis tool. Enter any IMDb movie ID and get poster, cast,
 - OMDB API key — [get free key](https://www.omdbapi.com/apikey.aspx)
 - Gemini API key — [get free key](https://aistudio.google.com/app/apikey)
 
-### Installation
+### Setup
 
 ```bash
-# 1. Clone
-git clone https://github.com/your-username/ai-movie-insight-builder.git
-cd ai-movie-insight-builder
-
-# 2. Install dependencies
+# 1. Install dependencies
 npm install
 
-# 3. Set up environment variables
-cp .env.local.example .env.local
-# Edit .env.local and fill in your API keys
+# 2. Create your env file
+copy .env.local.example .env.local
+# Open .env.local and fill in your API keys
 
-# 4. Start development server
+# 3. Start dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000)
 
-### Running Tests
+### Windows PowerShell (if node_modules issues)
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json
+npm install
+npm run dev
+```
+
+---
+
+## 🧪 Tests
 
 ```bash
 npm test
 ```
 
-### Build for Production
+---
 
-```bash
-npm run build
-npm start
+## 📁 Project Structure
+
+```
+ai-movie-insight-builder/
+│
+├── src/
+│   ├── app/
+│   │   ├── page.js                     # Landing page (Three.js + search)
+│   │   ├── layout.js                   # Root layout
+│   │   ├── globals.css                 # Global styles + animations
+│   │   │
+│   │   ├── movie/[id]/
+│   │   │   └── page.js                 # Movie detail page
+│   │   │
+│   │   └── api/
+│   │       ├── movie/[id]/route.js     # GET movie metadata (OMDB)
+│   │       ├── reviews/[id]/route.js   # GET scraped reviews (IMDB)
+│   │       └── insights/route.js       # POST AI sentiment (Gemini)
+│   │
+│   ├── components/
+│   │   ├── ThreeBackground.js          # Three.js star field
+│   │   ├── Poster3D.js                 # 3D tilt poster
+│   │   ├── MovieHero.js                # Hero section with animated rating
+│   │   ├── AISummaryCard.js            # Sentiment gauge + highlights
+│   │   ├── CastGrid.js                 # Flip card cast grid
+│   │   ├── ReviewList.js               # Expandable review list
+│   │   ├── SearchBar.js                # Validated IMDb ID input
+│   │   ├── SentimentBadge.js           # Positive/Mixed/Negative pill
+│   │   ├── LoadingSkeleton.js          # Shimmer loading state
+│   │   └── ErrorAlert.js               # Error display with retry
+│   │
+│   ├── hooks/
+│   │   └── useMovieInsight.js          # Data fetching orchestration
+│   │
+│   ├── lib/
+│   │   ├── omdb.js                     # OMDB API service
+│   │   ├── scraper.js                  # IMDB review scraper (cheerio)
+│   │   ├── gemini.js                   # Gemini AI + retry + fallback
+│   │   ├── cache.js                    # LRU cache
+│   │   ├── validators.js               # IMDb ID validation
+│   │   └── constants.js                # App-wide constants
+│   │
+│   └── config/
+│       └── env.js                      # Env var validation at startup
+│
+└── tests/
+    └── unit/
+        ├── validators.test.js
+        └── gemini.test.js
 ```
 
 ---
 
-## Environment Variables
+## 🛠 Tech Stack
 
-| Variable | Required | Description |
+| Layer | Tech | Why |
 |---|---|---|
-| `OMDB_API_KEY` | ✅ | OMDB API key for movie metadata |
-| `GEMINI_API_KEY` | ✅ | Google Gemini API key for AI insights |
-| `NEXT_PUBLIC_APP_URL` | optional | App base URL (defaults to localhost:3000) |
+| Framework | Next.js 14 (App Router) | Monorepo — frontend + API routes in one, Vercel-native |
+| Language | JavaScript (ESNext) | Clean, no build overhead, meets assignment constraint |
+| Styling | Tailwind CSS | Utility-first, rapid iteration, zero runtime CSS |
+| 3D / Animation | Three.js | Cinematic star field with custom GLSL shaders |
+| AI | Google Gemini 1.5 Flash | Fast, free tier, excellent structured JSON output |
+| Movie Data | OMDB API | Simple REST, free tier, reliable IMDb metadata |
+| Reviews | Cheerio scraper | IMDB has no reviews API — lightweight HTML parser |
+| Caching | lru-cache | Prevents duplicate OMDB + Gemini calls, reduces quota usage |
+| Testing | Jest + Supertest | Industry-standard, fast, mockable |
+| Deployment | Vercel | 1-click GitHub deploy, free tier, env var management |
 
 ---
 
-## Project Structure
+## 🔑 Environment Variables
 
-```
-src/
-  app/
-    page.js                 # Landing page with search
-    movie/[id]/page.js      # Movie detail page
-    api/
-      movie/[id]/route.js   # GET movie metadata
-      reviews/[id]/route.js # GET scraped reviews
-      insights/route.js     # POST AI sentiment analysis
-  components/               # All UI components
-  hooks/
-    useMovieInsight.js      # Data fetching orchestration
-  lib/
-    omdb.js                 # OMDB API service
-    scraper.js              # IMDB review scraper
-    gemini.js               # Gemini AI service
-    cache.js                # LRU cache
-    validators.js           # Input validation
-    constants.js            # App-wide constants
-  config/
-    env.js                  # Env var validation at startup
-tests/
-  unit/                     # Jest unit tests
-```
+| Variable | Required | Where to get it |
+|---|---|---|
+| `OMDB_API_KEY` | ✅ | [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx) — free |
+| `GEMINI_API_KEY` | ✅ | [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) — free |
 
 ---
 
-## Tech Stack Rationale
-
-**Next.js 14 (App Router)**
-Chosen over a separate Express backend because Next.js API routes give us a clean monorepo with zero CORS configuration, SSR capability, and Vercel deployment in one command. The App Router's file-based routing keeps the project structure self-documenting.
-
-**Plain JavaScript **
-Keeps the setup minimal and the code readable without a compilation step. Modern ESNext (async/await, destructuring, optional chaining) provides all the expressiveness needed for this scale of project.
-
-**Google Gemini 1.5 Flash**
-Fast, free tier with generous quota, and excellent at structured JSON output when prompted correctly. Using `gemini-1.5-flash` over `gemini-pro` reduces latency and quota consumption with negligible quality difference for sentiment analysis tasks.
-
-**OMDB API**
-The simplest, most reliable free API for IMDb metadata. Returns structured JSON with a single GET request — no scraping friction.
-
-**Cheerio for IMDB reviews**
-IMDB does not expose an official reviews API. Cheerio is a lightweight HTML parser that handles IMDB's server-rendered review pages. The scraper is written defensively — it tries two DOM strategies and returns an empty array on failure (non-fatal), so AI insights still run on movie metadata alone.
-
-**LRU Cache (lru-cache)**
-Prevents duplicate OMDB + Gemini calls for the same IMDb ID within a 1-hour TTL. Especially important since the Gemini free tier has per-minute quota limits.
-
-**Tailwind CSS**
-Utility-first styling matches the fast iteration pace of this project. Custom animation keyframes in `globals.css` handle the cinematic effects without adding a runtime animation library.
 
 ---
 
-## Deployment
-
-### Vercel (Recommended)
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-
-# Set env vars in Vercel dashboard:
-# OMDB_API_KEY, GEMINI_API_KEY
-```
-
-Or connect your GitHub repo to Vercel for automatic deploys on push to `main`.
-
----
-
-## Scoring Self-Assessment
-
-| Criterion | Notes |
-|---|---|
-| Functionality (50 pts) | All features: poster, cast, rating, plot, AI sentiment, edge cases handled |
-| Code Quality (20 pts) | Service layer, centralized errors, LRU cache, no hardcoded values |
-| Deployment (20 pts) | Vercel-ready with env validation |
-| Creativity (10 pts) | Cinematic UI, flip cards, gauge animation, search history, deterministic avatars |
+*Built for Brew Full-Stack Developer Internship — Round 1*
